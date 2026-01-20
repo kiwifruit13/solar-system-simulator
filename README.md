@@ -89,7 +89,7 @@ solar-system-simulator/
 
 1. **克隆项目**
 ```bash
-git clone https://github.com/your-username/solar-system-simulator.git
+git clone https://github.com/kiwifruit13/solar-system-simulator.git
 cd solar-system-simulator
 ```
 
