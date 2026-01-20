@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  # PostgreSQL数据库
+  postgres:
+    image: postgres:15-alpine
+    container_name: solar-system-postgres
+    environment:
+      POSTGRES_DB: solar_system
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: your_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/database/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      - ./backend/database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - solar-system-network
+
+  # Redis缓存
+  redis:
+    image: redis:7-alpine
+    container_name: solar-system-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - solar-system-network
+
+  # 后端API服务
+  backend:
+    build: ./backend
+    container_name: solar-system-backend
+    environment:
+      NODE_ENV: production
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: solar_system
+      DB_USER: postgres
+      DB_PASSWORD: your_password
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    ports:
+      - "3001:3001"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - solar-system-network
+
+  # 前端Web服务
+  frontend:
+    build: ./frontend
+    container_name: solar-system-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - solar-system-network
+
+volumes:
+  postgres_data:
+
+networks:
+  solar-system-network:
+    driver: bridge

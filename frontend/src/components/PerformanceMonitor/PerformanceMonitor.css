@@ -1,0 +1,33 @@
+.performance-monitor {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 220px;
+  z-index: 1000;
+  background: rgba(20, 20, 30, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.performance-monitor .ant-card-head {
+  background: rgba(30, 30, 40, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.performance-monitor .ant-card-head-title {
+  color: #fff;
+}
+
+.performance-monitor .ant-card-body {
+  color: #fff;
+}
+
+.stat-item {
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.stat-item .ant-typography {
+  color: #fff;
+}

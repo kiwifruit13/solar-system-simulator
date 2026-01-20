@@ -1,0 +1,41 @@
+.control-panel {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 280px;
+  z-index: 1000;
+  background: rgba(20, 20, 30, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.control-panel .ant-card-head {
+  background: rgba(30, 30, 40, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.control-panel .ant-card-head-title {
+  color: #fff;
+}
+
+.control-panel .ant-card-body {
+  color: #fff;
+}
+
+.control-section {
+  margin-bottom: 16px;
+}
+
+.control-section .ant-typography {
+  color: #fff;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.control-buttons button {
+  flex: 1;
+}
